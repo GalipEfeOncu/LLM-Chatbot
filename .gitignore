@@ -416,3 +416,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+LLM-ChatBot/secrets.txt
+LLM-ChatBot/secrets.config
+LLM-ChatBot/App.config
