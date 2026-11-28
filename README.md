@@ -1,25 +1,26 @@
-# 🤖 LLM Tabanlı Chatbot Asistanı - Dönem Ödevi
+# LLM Chatbot
 
-Bu proje, Google'ın **Gemini 2.5 Flash** yapay zeka modelini kullanarak geliştirilmiş, masaüstü tabanlı bir sohbet robotudur. Proje, modern API entegrasyonu ve güvenli anahtar (API Key) yönetimi prensipleri gözetilerek C# dili ile hazırlanmıştır.
+A Windows Forms coursework project demonstrating asynchronous requests to the Gemini API from a desktop chat interface.
 
-## 🔒 Güvenlik Mimarisi
-Proje, hassas verilerin (API Key) kod içerisine gömülmesini (Hard-coding) engellemek amacıyla harici bir konfigürasyon dosyası kullanır.
-* **secrets.config:** API anahtarı bu dosyada saklanır ve `.gitignore` dosyasına eklenerek veri sızıntısı önlenir.
+**Status:** Coursework · **Stack:** C# · .NET 8 · Windows Forms · Gemini 2.5 Flash-Lite
 
-## ⚡ Özellikler
-* **Google Gemini 2.5 Entegrasyonu:** En güncel ve hızlı LLM modellerinden biri olan Flash modeli kullanılmıştır.
-* **HTTP İstek Yönetimi:** RESTful API çağrıları `HttpClient` sınıfı ile asenkron olarak yönetilir.
-* **Dinamik JSON İşleme:** Üçüncü parti kütüphane bağımlılığını azaltmak için özel metin işleme algoritmaları kullanılmıştır.
-* **Kullanıcı Dostu Arayüz:** Basit ve odaklanmış sohbet arayüzü.
+## What it does
 
-## 🛠 Kurulum ve Çalıştırma
-1.  Projeyi Visual Studio ile açın.
-2.  Ana dizinde `secrets.config` adında bir dosya oluşturun.
-3.  Dosya içeriğine API anahtarınızı şu formatta ekleyin:
-    `API_KEY=AIzaSyB....` (Kendi anahtarınız)
-4.  Uygulamayı başlatın (F5).
+- Takes a prompt from the form, sends it to Gemini and displays the response in the chat view.
+- Disables entry while a request is running and displays a message when local configuration is missing.
 
-## 💻 Teknolojiler
-* **Dil:** C# (.NET)
-* **API:** Google Generative AI (Gemini)
-* **UI:** Windows Forms
+## Getting started
+
+On Windows, install the .NET 8 SDK and open the [solution](./LLM-ChatBot/LLM-ChatBot.sln). Add a local `App.config` under `LLM-ChatBot/` with an `appSettings` entry named `GeminiApiKey`. Use your own Gemini API key and keep the config local. Run the app and submit a prompt.
+
+## Project structure
+
+- [`Form1.cs`](./LLM-ChatBot/Form1.cs) contains the form logic, Gemini request construction and response handling.
+
+## Scope and limitations
+
+Prompts are sent to Google's Gemini API.
+
+## License
+
+See [LICENSE](./LICENSE).
